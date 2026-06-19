@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>伪元素测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+            background: #f5f5f5;
+        }
+        
+        h1, h2 {
+            margin: 30px 0 15px 0;
+        }
+        
+        .demo {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        /* ========== 1. 给标题加图标 ========== */
+        .demo1 h2::before {
+            content: "📌 ";
+        }
+        
+        /* ========== 2. 给链接加外部链接图标 ========== */
+        .demo2 a[target="_blank"]::after {
+            content: " 🔗";
+            font-size: 12px;
+        }
+        
+        /* ========== 3. 引用标记 ========== */
+        .demo3 blockquote {
+            background: #f0f7ff;
+            padding: 15px;
+            border-radius: 8px;
+            font-style: italic;
+            color: #555;
+        }
+        
+        .demo3 blockquote::before {
+            content: "「";
+            font-size: 28px;
+            color: #007bff;
+            margin-right: 5px;
+        }
+        
+        .demo3 blockquote::after {
+            content: "」";
+            font-size: 28px;
+            color: #007bff;
+            margin-left: 5px;
+            vertical-align: bottom;
+        }
+        
+        /* ========== 4. 标题下划线装饰 ========== */
+        .demo4 h3 {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .demo4 h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: #007bff;
+            transition: width 0.3s;
+        }
+        
+        .demo4 h3:hover::after {
+            width: 100%;
+        }
+        
+        /* ========== 5. 列表项自定义标记 ========== */
+        .demo5 ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .demo5 li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .demo5 li::before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+            top: 8px;
+        }
+        
+        /* 不同状态不同标记 */
+        .demo5 li:nth-child(2)::before {
+            content: "⭐";
+        }
+        
+        .demo5 li:nth-child(3)::before {
+            content: "🔥";
+        }
+        
+        /* ========== 6. 卡片标记 ========== */
+        .demo6 .card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            position: relative;
+        }
+        
+        .demo6 .card.new::before {
+            content: "NEW";
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            background: #ffc107;
+            color: #333;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        /* ========== 7. 必填标记 ========== */
+        .demo7 .form-group {
+            margin: 15px 0;
+        }
+        
+        .demo7 label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .demo7 .required::after {
+            content: "*";
+            color: #dc3545;
+            margin-left: 5px;
+        }
+        
+        .demo7 input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        /* ========== 8. 清晰浮动 ========== */
+        .clearfix::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+        
+        .float-box {
+            width: 100px;
+            height: 100px;
+            background: #007bff;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            float: left;
+            margin-right: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎨 CSS 伪元素 ::before 和 ::after</h1>
+    <p>不用额外 HTML 标签，就能添加装饰性内容</p>
+    
+    <!-- 示例1：标题图标 -->
+    <div class="demo demo1">
+        <h2>标题前面自动加了图标</h2>
+        <p>h2 使用了 ::before，自动添加 📌 图标</p>
+    </div>
+    
+    <!-- 示例2：外部链接图标 -->
+    <div class="demo demo2">
+        <h2>外部链接自动加图标</h2>
+        <p>普通链接：<a href="#">关于我们</a></p>
+        <p>外部链接：<a href="https://github.com" target="_blank">GitHub</a></p>
+        <p>新窗口打开的链接会自动添加 🔗 图标</p>
+    </div>
+    
+    <!-- 示例3：引用标记 -->
+    <div class="demo demo3">
+        <h2>引用标记自动加引号</h2>
+        <blockquote>
+            代码是写给人看的，顺便让机器执行。
+        </blockquote>
+    </div>
+    
+    <!-- 示例4：标题下划线 -->
+    <div class="demo demo4">
+        <h2>标题下划线动画</h2>
+        <h3>鼠标悬停看效果</h3>
+        <h3>下划线会变长</h3>
+    </div>
+    
+    <!-- 示例5：自定义列表标记 -->
+    <div class="demo demo5">
+        <h2>自定义列表标记</h2>
+        <ul>
+            <li>完成 HTML 学习</li>
+            <li>掌握 CSS 基础</li>
+            <li>开始 Flex 布局</li>
+        </ul>
+    </div>
+    
+    <!-- 示例6：卡片标记 -->
+    <div class="demo demo6">
+        <h2>卡片标记</h2>
+        <div class="card new">
+            <h3>最新文章</h3>
+            <p>这是一篇新发布的文章，右上角有 NEW 标记。</p>
+        </div>
+        <div class="card">
+            <h3>普通文章</h3>
+            <p>这是一篇普通文章。</p>
+        </div>
+    </div>
+    
+    <!-- 示例7：必填标记 -->
+    <div class="demo demo7">
+        <h2>必填标记</h2>
+        <div class="form-group">
+            <label class="required">用户名</label>
+            <input type="text" placeholder="请输入用户名">
+        </div>
+        <div class="form-group">
+            <label>备注</label>
+            <input type="text" placeholder="选填">
+        </div>
+        <p>带 <span style="color:#dc3545">*</span> 的是必填项</p>
+    </div>
+    
+    <!-- 示例8：清除浮动 -->
+    <div class="demo clearfix">
+        <h2>清除浮动</h2>
+        <div class="float-box">浮动</div>
+        <div class="float-box">浮动</div>
+        <p>.clearfix::after 清除了浮动，父容器包裹住了子元素</p>
+    </div>
+</body>
+</html>

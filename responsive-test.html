@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>响应式设计测试</title>
+    <style>
+        div {
+    border: 1px solid red !important;
+}
+        /* 默认样式（电脑） */
+        body {
+            font-family: Arial;
+            padding: 20px;
+            transition: background-color 0.3s;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            background: #333;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+        }
+        
+        .grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .card {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        /* ========== 媒体查询：平板（≤768px） ========== */
+        @media (max-width: 768px) {
+            body {
+                background-color: #e8f4f8;
+            }
+            
+            .nav {
+                gap: 10px;
+            }
+            
+            .nav a {
+                padding: 6px 12px;
+                font-size: 14px;
+            }
+            
+            .card {
+                min-width: calc(50% - 20px);
+            }
+        }
+        
+        /* ========== 媒体查询：手机（≤480px） ========== */
+        @media (max-width: 480px) {
+            body {
+                background-color: #fce4ec;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .nav {
+                flex-direction: column;  /* 导航竖着排 */
+                align-items: center;
+                gap: 5px;
+            }
+            
+            .card {
+                min-width: 100%;  /* 卡片占满整行 */
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+        }
+        
+        /* 当前宽度显示 */
+        .width-indicator {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="width-indicator" id="widthIndicator"></div>
+    
+    <div class="container">
+        <h1>📱 响应式设计测试</h1>
+        <p>慢慢缩小浏览器窗口，观察布局和颜色的变化：</p>
+        
+        <div class="nav">
+            <a href="#">首页</a>
+            <a href="#">关于</a>
+            <a href="#">服务</a>
+            <a href="#">联系</a>
+        </div>
+        
+        <div class="grid">
+            <div class="card">
+                <h3>卡片 1</h3>
+                <p>这是一段示例文字。当屏幕变小时，卡片会自动换行。</p>
+            </div>
+            <div class="card">
+                <h3>卡片 2</h3>
+                <p>在手机上，导航会变成竖排，卡片会占满整行。</p>
+            </div>
+            <div class="card">
+                <h3>卡片 3</h3>
+                <p>页面背景颜色也会随着屏幕大小变化。</p>
+            </div>
+            <div class="card">
+                <h3>卡片 4</h3>
+                <p>试试拖动浏览器窗口边缘，看看效果！</p>
+            </div>
+        </div>
+        
+        <h2>当前媒体查询断点</h2>
+        <ul>
+            <li>📺 电脑：默认样式（> 768px）</li>
+            <li>📱 平板：≤ 768px（导航间距变小，卡片变成两列）</li>
+            <li>📱 手机：≤ 480px（导航竖排，卡片占满，字体变小）</li>
+        </ul>
+    </div>
+    
+    <script>
+        // 显示当前窗口宽度（帮助理解响应式）
+        function updateWidth() {
+            const width = window.innerWidth;
+            document.getElementById('widthIndicator').innerHTML = width + 'px';
+        }
+        updateWidth();
+        window.addEventListener('resize', updateWidth);
+    </script>
+</body>
+</html>

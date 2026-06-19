@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS 过渡动画测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #f5f5f5;
+        }
+        
+        h1, h2 {
+            margin: 30px 0 15px 0;
+        }
+        
+        .demo {
+            background: white;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .demo p {
+            margin-bottom: 15px;
+            color: #666;
+        }
+        
+        /* ========== 1. 颜色过渡 ========== */
+        .color-box {
+            width: 150px;
+            height: 150px;
+            background-color: #007bff;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .color-box:hover {
+            background-color: #dc3545;
+        }
+        
+        /* ========== 2. 大小过渡 ========== */
+        .size-box {
+            width: 100px;
+            height: 100px;
+            background-color: #28a745;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .size-box:hover {
+            width: 150px;
+            height: 150px;
+            background-color: #ffc107;
+            color: #333;
+        }
+        
+        /* ========== 3. 透明度过渡（渐隐） ========== */
+        .fade-box {
+            width: 150px;
+            height: 150px;
+            background-color: #17a2b8;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: opacity 0.5s ease;
+            cursor: pointer;
+        }
+        
+        .fade-box:hover {
+            opacity: 0.5;
+        }
+        
+        /* ========== 4. 旋转 + 缩放 ========== */
+        .transform-box {
+            width: 120px;
+            height: 120px;
+            background-color: #6f42c1;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .transform-box:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+        
+        /* ========== 5. 阴影过渡 ========== */
+        .shadow-box {
+            width: 150px;
+            height: 150px;
+            background-color: #fd7e14;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .shadow-box:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        /* ========== 6. 不同缓动函数对比 ========== */
+        .ease-demo {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .ease-item {
+            width: 100px;
+            height: 100px;
+            background-color: #007bff;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.5s;
+        }
+        
+        .ease-item:hover {
+            width: 150px;
+        }
+        
+        .ease1 { transition-timing-function: linear; }
+        .ease2 { transition-timing-function: ease; }
+        .ease3 { transition-timing-function: ease-in; }
+        .ease4 { transition-timing-function: ease-out; }
+        .ease5 { transition-timing-function: ease-in-out; }
+        
+        /* ========== 7. 延迟动画 ========== */
+        .delay-box {
+            width: 120px;
+            height: 120px;
+            background-color: #20c997;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.3s ease 0.2s;  /* 延迟0.2秒 */
+            cursor: pointer;
+        }
+        
+        .delay-box:hover {
+            transform: scale(1.2);
+            background-color: #dc3545;
+        }
+        
+        /* ========== 8. 按钮悬停效果 ========== */
+        .btn-demo {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,123,255,0.3);
+        }
+        
+        .btn-success {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #1e7e34;
+            transform: scale(1.05);
+        }
+        
+        .btn-warning {
+            background-color: #ffc107;
+            color: #333;
+        }
+        
+        .btn-warning:hover {
+            background-color: #e0a800;
+            transform: rotate(2deg);
+        }
+        
+        /* ========== 9. 卡片悬停效果 ========== */
+        .card-demo {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .hover-card {
+            width: 200px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .hover-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-color: #007bff;
+        }
+        
+        .hover-card h3 {
+            margin: 10px 0;
+        }
+        
+        /* ========== 10. 导航链接下划线动画 ========== */
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: #333;
+            font-size: 18px;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #007bff;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎬 CSS 过渡动画（transition）</h1>
+    <p>鼠标悬停到每个方块上，观察平滑的动画效果</p>
+    
+    <!-- 1. 颜色过渡 -->
+    <div class="demo">
+        <h2>1. 颜色过渡</h2>
+        <div class="color-box">悬停变色</div>
+    </div>
+    
+    <!-- 2. 大小过渡 -->
+    <div class="demo">
+        <h2>2. 大小过渡</h2>
+        <div class="size-box">悬停变大</div>
+    </div>
+    
+    <!-- 3. 透明度过渡 -->
+    <div class="demo">
+        <h2>3. 透明度过渡（渐隐）</h2>
+        <div class="fade-box">悬停半透明</div>
+    </div>
+    
+    <!-- 4. 旋转 + 缩放 -->
+    <div class="demo">
+        <h2>4. 旋转 + 缩放</h2>
+        <div class="transform-box">悬停旋转放大</div>
+    </div>
+    
+    <!-- 5. 阴影过渡 -->
+    <div class="demo">
+        <h2>5. 阴影过渡</h2>
+        <div class="shadow-box">悬停阴影加深</div>
+    </div>
+    
+    <!-- 6. 缓动函数对比 -->
+    <div class="demo">
+        <h2>6. 缓动函数对比</h2>
+        <div class="ease-demo">
+            <div class="ease-item ease1">linear</div>
+            <div class="ease-item ease2">ease</div>
+            <div class="ease-item ease3">ease-in</div>
+            <div class="ease-item ease4">ease-out</div>
+            <div class="ease-item ease5">ease-in-out</div>
+        </div>
+    </div>
+    
+    <!-- 7. 延迟动画 -->
+    <div class="demo">
+        <h2>7. 延迟动画（延迟0.2秒）</h2>
+        <div class="delay-box">悬停延迟0.2秒</div>
+    </div>
+    
+    <!-- 8. 按钮悬停效果 -->
+    <div class="demo">
+        <h2>8. 按钮悬停效果</h2>
+        <div class="btn-demo">
+            <button class="btn btn-primary">向上浮起</button>
+            <button class="btn btn-success">放大</button>
+            <button class="btn btn-warning">轻微旋转</button>
+        </div>
+    </div>
+    
+    <!-- 9. 卡片悬停效果 -->
+    <div class="demo">
+        <h2>9. 卡片悬停效果</h2>
+        <div class="card-demo">
+            <div class="hover-card">
+                <h3>卡片1</h3>
+                <p>悬停会浮起来</p>
+            </div>
+            <div class="hover-card">
+                <h3>卡片2</h3>
+                <p>加阴影效果</p>
+            </div>
+            <div class="hover-card">
+                <h3>卡片3</h3>
+                <p>边框变色</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 10. 导航下划线动画 -->
+    <div class="demo">
+        <h2>10. 导航下划线动画</h2>
+        <div class="nav-links">
+            <a href="#" class="nav-link">首页</a>
+            <a href="#" class="nav-link">关于</a>
+            <a href="#" class="nav-link">服务</a>
+            <a href="#" class="nav-link">联系</a>
+        </div>
+    </div>
+</body>
+</html>

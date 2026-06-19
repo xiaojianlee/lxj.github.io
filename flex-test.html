@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Flex 布局学习</title>
+    <style>
+        /* 先写一个基础样式，让盒子看得清楚 */
+        .box {
+            width: 80px;
+            height: 80px;
+            background-color: #007bff;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>9. align-items: stretch（默认，拉伸填满）</h2>
+    <div style="background: #f5f5f5; padding: 10px; display: flex; align-items: stretch; height: 150px;">
+        <div class="box h1">1</div>
+        <div class="box h2">2</div>
+        <div class="box h3">3</div>
+    </div>
+
+    <h2>10. align-items: flex-start（顶部对齐）</h2>
+    <div style="background: #f5f5f5; padding: 10px; display: flex; align-items: flex-start; height: 150px;">
+        <div class="box h1">1</div>
+        <div class="box h2">2</div>
+        <div class="box h3">3</div>
+    </div>
+
+    <h2>11. align-items: center（垂直居中）⭐ 最常用</h2>
+    <div style="background: #f5f5f5; padding: 10px; display: flex; align-items: center; height: 150px;">
+        <div class="box h1">1</div>
+        <div class="box h2">2</div>
+        <div class="box h3">3</div>
+    </div>
+
+    <h2>12. align-items: flex-end（底部对齐）</h2>
+    <div style="background: #f5f5f5; padding: 10px; display: flex; align-items: flex-end; height: 150px;">
+        <div class="box h1 ">1</div>
+        <div class="box h2 " style="align-self:center ">2</div>
+        <div class="box h3">3</div>
+    </div>
+</body>
+</html>

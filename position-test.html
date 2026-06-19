@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS 定位测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            min-height: 200vh;  /* 让页面有滚动条 */
+        }
+        
+        h1, h2 {
+            margin: 20px 0;
+        }
+        
+        /* 测试容器 */
+        .demo {
+            background: #f5f5f5;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            position: relative;  /* 作为 absolute 的参考 */
+            min-height: 200px;
+        }
+        
+        .box {
+            width: 100px;
+            height: 100px;
+            background: #007bff;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+        
+        /* ========== 1. relative 演示 ========== */
+        .relative-box {
+            background: #28a745;
+            position: relative;
+            top: 20px;
+            left: 30px;
+        }
+        
+        /* ========== 2. absolute 演示 ========== */
+        .absolute-demo {
+            position: relative;
+            background: #e9ecef;
+            height: 200px;
+        }
+        
+        .absolute-box {
+            background: #dc3545;
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 80px;
+            height: 80px;
+        }
+        
+        /* ========== 3. fixed 演示 ========== */
+        .fixed-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #007bff;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+            z-index: 100;
+        }
+        
+        .fixed-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        /* ========== 4. sticky 演示 ========== */
+        .sticky-nav {
+            background: #333;
+            color: white;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            text-align: center;
+        }
+        
+        /* ========== 5. z-index 演示 ========== */
+        .zindex-container {
+            position: relative;
+            height: 150px;
+        }
+        
+        .z1, .z2, .z3 {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+        
+        .z1 {
+            background: #007bff;
+            top: 20px;
+            left: 20px;
+            z-index: 1;
+        }
+        
+        .z2 {
+            background: #28a745;
+            top: 50px;
+            left: 50px;
+            z-index: 2;
+        }
+        
+        .z3 {
+            background: #dc3545;
+            top: 80px;
+            left: 80px;
+            z-index: 3;
+        }
+        
+        .content {
+            margin: 30px 0;
+        }
+        
+        .long-content {
+            height: 800px;
+            background: linear-gradient(to bottom, #f0f0f0, #ddd);
+            padding: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>📦 CSS 定位学习</h1>
+    <p>滚动页面，观察不同定位的效果</p>
+    
+    <!-- sticky 导航栏 -->
+    <div class="sticky-nav">
+        📌 我是粘性导航栏（sticky） - 滚动时会吸顶
+    </div>
+    
+    <!-- 1. relative 演示 -->
+    <div class="demo">
+        <h2>1. relative（相对定位）</h2>
+        <div class="box">正常位置</div>
+        <div class="box relative-box">relative<br>top:20px, left:30px</div>
+        <p>💡 注意：原来位置还占着，其他元素不受影响</p>
+    </div>
+    
+    <!-- 2. absolute 演示 -->
+    <div class="demo absolute-demo">
+        <h2>2. absolute（绝对定位）</h2>
+        <div class="box">正常盒子</div>
+        <div class="absolute-box">absolute</div>
+        <p>💡 相对于父容器定位，脱离文档流</p>
+    </div>
+    
+    <!-- 3. z-index 演示 -->
+    <div class="demo">
+        <h2>3. z-index（层级）</h2>
+        <div class="zindex-container">
+            <div class="z1">z-index:1</div>
+            <div class="z2">z-index:2</div>
+            <div class="z3">z-index:3</div>
+        </div>
+        <p>💡 数值越大，越靠上</p>
+    </div>
+    
+    <!-- 长内容区域 -->
+    <div class="long-content">
+        <h2>滚动测试区域</h2>
+        <p>👇 向下滚动，观察：</p>
+        <ul>
+            <li>粘性导航栏会吸顶</li>
+            <li>右下角的悬浮按钮始终在</li>
+        </ul>
+    </div>
+    
+    <!-- fixed 返回顶部按钮 -->
+    <div class="fixed-btn" onclick="scrollToTop()">
+        ↑
+    </div>
+    
+    <script>
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

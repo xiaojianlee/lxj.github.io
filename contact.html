@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我 - 我的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="nav">
+        <a href="index.html">🏠 首页</a>
+        <a href="about.html">📖 关于我</a>
+        <a href="contact.html" style="font-weight: bold;">📧 联系我</a>
+        <a href="portfolio.html">🎨 作品集</a>
+    </div>
+
+    <div class="contact-content">
+        <h1>📧 联系我</h1>
+        <p>有任何问题或想交流，欢迎给我留言！</p>
+
+        <form class="contact-form" action="#" method="post">
+
+            <!-- 姓名 -->
+            <div class="form-group">
+                <label for="name">姓名 <span class="required">*</span></label>
+                <input type="text" id="name" name="name" placeholder="请输入你的姓名" required>
+            </div>
+
+            <!-- 邮箱 -->
+            <div class="form-group">
+                <label for="email">邮箱 <span class="required">*</span></label>
+                <input type="email" id="email" name="email" placeholder="yourname@example.com" required>
+            </div>
+
+            <!-- 性别（单选框） -->
+            <div class="form-group">
+                <label>性别</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="gender" value="male"> 男
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="gender" value="female"> 女
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="gender" value="other"> 其他
+                    </label>
+                </div>
+            </div>
+
+            <!-- 兴趣爱好（复选框） -->
+            <div class="form-group">
+                <label>兴趣爱好</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="hobby" value="coding"> 💻 写代码
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="hobby" value="reading"> 📚 阅读
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="hobby" value="music"> 🎵 音乐
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="hobby" value="sports"> ⚽ 运动
+                    </label>
+                </div>
+            </div>
+
+            <!-- 所在城市（下拉菜单） -->
+            <div class="form-group">
+                <label for="city">所在城市</label>
+                <select id="city" name="city">
+                    <option value="">请选择城市</option>
+                    <option value="beijing">北京</option>
+                    <option value="shanghai">上海</option>
+                    <option value="guangzhou">广州</option>
+                    <option value="shenzhen">深圳</option>
+                    <option value="hangzhou">杭州</option>
+                    <option value="chengdu">成都</option>
+                    <option value="other">其他</option>
+                </select>
+            </div>
+
+            <!-- 主题 -->
+            <div class="form-group">
+                <label for="subject">主题</label>
+                <input type="text" id="subject" name="subject" placeholder="留言主题">
+            </div>
+
+            <!-- 留言内容 -->
+            <div class="form-group">
+                <label for="message">留言内容 <span class="required">*</span></label>
+                <textarea id="message" name="message" rows="6" placeholder="请输入你的留言..." required></textarea>
+            </div>
+
+            <!-- 按钮 -->
+            <div class="form-buttons">
+                <button type="submit" class="submit-btn">📨 发送消息</button>
+                <button type="reset" class="reset-btn">🗑️ 清空重填</button>
+            </div>
+            <!-- 提交成功提示（默认隐藏，演示用） -->
+            <div class="submit-success" style="display: none;">
+                <div class="success-message">
+                    ✅ 消息已发送！我会尽快回复你。
+                </div>
+            </div>
+        </form>
+
+        <!-- 其他联系方式 -->
+        <div class="other-contacts">
+            <h3>📱 其他联系方式</h3>
+            <ul>
+                <li>📧 邮箱：<a href="mailto:yourname@example.com">yourname@example.com</a></li>
+                <li>💻 GitHub：<a href="https://github.com/你的用户名" target="_blank">github.com/你的用户名</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer">
+        <hr>
+        <p><small>&copy; 2025 [你的名字] | 学习第16天 - 表单进阶</small></p>
+        <p><a href="#">⬆️ 返回顶部</a></p>
+    </div>
+
+</body>
+<script>
+// 监听表单提交事件
+document.querySelector('.contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();  // 阻止表单默认提交行为
+    
+    // 弹框显示成功消息
+    alert('✅ 消息已发送！我会尽快回复你。');
+    
+    // 清空表单
+    this.reset();
+});
+</script>
+</html>

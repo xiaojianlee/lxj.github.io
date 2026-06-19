@@ -1,0 +1,363 @@
+/* 作品集网格布局 - Flex 版本 */
+.portfolio-grid {
+    display: flex;
+    flex-wrap: wrap;      /* 换行 */
+    gap: 20px;            /* 卡片间距 */
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.portfolio-item {
+    flex: 1;              /* 自动平分宽度 */
+    min-width: 250px;     /* 最小宽度，低于此值会换行 */
+    max-width: 350px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.portfolio-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.portfolio-item img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ========== Day 15：表单样式 ========== */
+
+/* 联系表单容器 */
+.contact-form {
+    margin: 30px 0;
+}
+
+/* 表单项组 */
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* 标签样式 */
+.form-group label {
+    display: inline;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+/* 必填标识 */
+.required {
+    color: #e74c3c;
+    font-size: 14px;
+}
+
+/* 输入框样式 */
+.form-group input,
+.form-group textarea {
+    width: 50%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    box-sizing: border-box;
+}
+
+/* 输入框获得焦点时的效果 */
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+/* 按钮容器 */
+.form-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+/* 提交按钮 */
+.submit-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.submit-btn:hover {
+    background-color: #0056b3;
+}
+
+.submit-btn:active {
+    transform: scale(0.98);
+}
+
+/* 重置按钮 */
+.reset-btn {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.reset-btn:hover {
+    background-color: #5a6268;
+}
+
+/* 其他联系方式区域 */
+.other-contacts {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.other-contacts h3 {
+    margin-bottom: 15px;
+}
+
+.other-contacts ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.other-contacts li {
+    margin-bottom: 10px;
+    padding: 8px 0;
+    border-bottom: 1px dashed #eee;
+}
+
+/* 响应式：手机屏幕按钮占满 */
+@media (max-width: 480px) {
+    .form-buttons {
+        flex-direction: column;
+    }
+    
+    .submit-btn, .reset-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+
+
+/* 单选框组 */
+.radio-group {
+    display: flex; /* 将容器设为弹性容器，子元素变成弹性项目 */
+    gap: 120px;  /* 设置子元素之间的间距（水平和垂直方向） */
+    flex-wrap: wrap; /* 当一行放不下所有子元素时，自动换行显示 */
+}
+
+.radio-label {
+    display: flex; /* 使用 Flex 布局 */
+    align-items: center; /* 子元素垂直居中对齐 */
+    gap: 5px; /* 子元素之间间距 5px */
+    cursor: pointer;  /* 鼠标悬停显示手型指针 */
+    font-weight: normal;  /* 字体正常粗细（不加粗） */
+}
+
+.radio-label input {
+    width: auto;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* 复选框组 */
+.checkbox-group {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    font-weight: normal;
+}
+
+.checkbox-label input {
+    width: auto;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* 下拉菜单 */
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    background-color: white;
+    cursor: pointer;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+select:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+/* 手机屏幕调整 */
+@media (max-width: 480px) {
+    .radio-group, .checkbox-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+
+
+
+
+/* 表单提示文字 */
+.form-hint {
+    display: block;
+    font-size: 15px;
+    color: #9c1823;
+    margin-top: 5px;
+}
+
+/* 输入框验证成功时的样式 */
+.form-group input:valid,
+.form-group textarea:valid {
+    border-color: #28a745;
+}
+
+/* 输入框验证失败时的样式 */
+.form-group input:invalid:not(:placeholder-shown),
+.form-group textarea:invalid:not(:placeholder-shown) {
+    border-color: #dc3545;
+}
+
+/* 验证失败的提示效果 */
+.form-group input:invalid:not(:placeholder-shown) + .form-hint {
+    color: #dc3545;
+}
+
+/* 必填字段标识 */
+.required {
+    color: #dc3545;
+    font-size: 14px;
+}
+
+/* 输入框聚焦时的增强效果 */
+.form-group input:focus,
+.form-group textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+/* 验证成功时的聚焦效果 */
+.form-group input:valid:focus {
+    box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.25);
+}
+
+/* 验证失败时的聚焦效果 */
+.form-group input:invalid:not(:placeholder-shown):focus {
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.25);
+}
+
+
+/* 单选框和复选框的美化 */
+.radio-group, .checkbox-group {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+}
+
+.radio-label, .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: normal;
+    padding: 5px 0;
+}
+
+.radio-label input, .checkbox-label input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    margin: 0;
+}
+
+/* 下拉菜单美化 */
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    background-color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+select:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+
+/* 提交成功提示 */
+.submit-success {
+    margin-top: 20px;
+}
+
+.success-message {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+}
